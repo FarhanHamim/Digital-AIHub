@@ -105,6 +105,9 @@ export default function Signup() {
       localStorage.setItem('isLoggedIn', 'true')
       localStorage.setItem('userData', JSON.stringify(userData))
       
+      // Dispatch custom event to notify Navbar of login
+      window.dispatchEvent(new Event('login'))
+      
       // Redirect to dashboard
       router.push('/dashboard')
     } catch (error) {

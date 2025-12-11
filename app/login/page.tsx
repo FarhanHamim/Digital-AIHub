@@ -80,6 +80,9 @@ export default function Login() {
     
     localStorage.setItem('isLoggedIn', 'true')
     
+    // Dispatch custom event to notify Navbar of login
+    window.dispatchEvent(new Event('login'))
+    
     setIsSubmitting(false)
     
     // Redirect to dashboard

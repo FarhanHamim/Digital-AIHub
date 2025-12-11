@@ -24,7 +24,7 @@ export default function Navbar() {
   const profileMenuRef = useRef<HTMLDivElement>(null)
   const [isLoggedIn, setIsLoggedIn] = useState(false)
 
-  // Check login state from localStorage on mount
+  // Check login state from localStorage on mount and route changes
   useEffect(() => {
     const checkLoginStatus = () => {
       const loginStatus = localStorage.getItem('isLoggedIn')
@@ -36,10 +36,16 @@ export default function Navbar() {
     // Listen for storage changes (for cross-tab sync)
     window.addEventListener('storage', checkLoginStatus)
     
+    // Listen for custom login/logout events (for same-tab updates)
+    window.addEventListener('login', checkLoginStatus)
+    window.addEventListener('logout', checkLoginStatus)
+    
     return () => {
       window.removeEventListener('storage', checkLoginStatus)
+      window.removeEventListener('login', checkLoginStatus)
+      window.removeEventListener('logout', checkLoginStatus)
     }
-  }, [])
+  }, [pathname]) // Re-check when pathname changes
 
   const handleLogout = () => {
     // Clear login state
@@ -47,6 +53,9 @@ export default function Navbar() {
     setIsLoggedIn(false)
     setProfileMenuOpen(false)
     setMobileMenuOpen(false)
+    
+    // Dispatch custom event to notify other components
+    window.dispatchEvent(new Event('logout'))
     
     // Redirect to login page
     router.push('/login')

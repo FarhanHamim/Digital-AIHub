@@ -3,6 +3,7 @@ import { Montserrat, Inter } from 'next/font/google'
 import './globals.css'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import AIAgent from '@/components/AIAgent'
 
 const montserrat = Montserrat({ 
   subsets: ['latin'],
@@ -21,6 +22,12 @@ export const metadata: Metadata = {
   description: 'A catalytic enabler of digital innovation and responsible AI to drive inclusive, sustainable development',
 }
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+}
+
 export default function RootLayout({
   children,
 }: {
@@ -34,6 +41,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <AIAgent />
       </body>
     </html>
   )

@@ -1,18 +1,37 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowRight, GraduationCap, Users, Lightbulb, Megaphone } from 'lucide-react'
+import { ArrowRight, TrendingUp, Users, Target, Calendar, Award, Package, ArrowDownCircle } from 'lucide-react'
 import { strategicFocusAreas } from '@/data/strategicFocus'
+import { events } from '@/data/events'
+import { projects } from '@/data/projects'
+import { portfolioItems } from '@/data/portfolio'
+import { metrics } from '@/data/achievements'
 import { motion } from 'framer-motion'
+import { format, parseISO, isFuture } from 'date-fns'
 
 const iconMap: Record<string, any> = {
-  GraduationCap,
-  Users,
-  Lightbulb,
-  Megaphone,
+  GraduationCap: Users,
+  Users: Users,
+  Lightbulb: Target,
+  Megaphone: ArrowRight,
 }
 
 export default function Home() {
+  // Get upcoming events
+  const upcomingEvents = events
+    .filter(event => {
+      const eventDate = parseISO(event.date)
+      return isFuture(eventDate) || event.status === 'Upcoming'
+    })
+    .slice(0, 3)
+
+  // Get featured projects
+  const featuredProjects = projects.slice(0, 3)
+
+  // Get featured products
+  const featuredProducts = portfolioItems.slice(0, 3)
+
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
@@ -50,8 +69,8 @@ export default function Home() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <Link href="/knowledge" className="btn-primary inline-flex items-center justify-center">
-                  Explore Our Tools
+                <Link href="/request-support" className="btn-primary inline-flex items-center justify-center">
+                  Request Support
                   <ArrowRight className="ml-2" size={20} />
                 </Link>
               </motion.div>
@@ -59,8 +78,16 @@ export default function Home() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <Link href="/request-support" className="btn-secondary inline-flex items-center justify-center">
-                  Request Support
+                <Link href="/services" className="btn-secondary inline-flex items-center justify-center">
+                  Explore Services
+                </Link>
+              </motion.div>
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Link href="/portfolio" className="btn-secondary inline-flex items-center justify-center">
+                  View Portfolio
                 </Link>
               </motion.div>
             </div>
@@ -68,8 +95,145 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Key Metrics */}
+      <section className="section-padding bg-white">
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-12"
+          >
+            <h2 className="font-header text-2xl sm:text-3xl font-bold text-undp-dark-blue mb-4">
+              Our Impact
+            </h2>
+          </motion.div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4 px-4 sm:px-0">
+            {Object.entries(metrics).slice(0, 6).map(([key, value], index) => (
+              <motion.div
+                key={key}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                whileHover={{ scale: 1.05 }}
+                className="card-modern text-center p-3 sm:p-4"
+              >
+                <div className="text-2xl sm:text-3xl md:text-4xl font-extrabold gradient-text mb-2">
+                  {value}+
+                </div>
+                <div className="text-xs sm:text-sm text-text-dark capitalize leading-tight">
+                  {key.replace(/([A-Z])/g, ' $1').trim()}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Highlights */}
+      <section className="section-padding bg-gradient-to-br from-bg-light via-white to-bg-light">
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-12"
+          >
+            <h2 className="font-header text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
+              <span className="gradient-text">Featured Highlights</span>
+            </h2>
+            <p className="text-text-dark max-w-3xl mx-auto">
+              Recent achievements, current missions, and flagship products
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* Featured Projects */}
+            {featuredProjects.map((project, index) => (
+              <motion.div
+                key={project.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                whileHover={{ y: -5 }}
+                className="card-modern group"
+              >
+                <div className="flex items-center space-x-2 mb-3">
+                  <Target className="text-undp-blue" size={20} />
+                  <span className={`text-xs font-semibold px-2 py-1 rounded ${
+                    project.status === 'Ongoing' ? 'bg-green-100 text-green-700' :
+                    project.status === 'Completed' ? 'bg-gray-100 text-gray-700' :
+                    'bg-yellow-100 text-yellow-700'
+                  }`}>
+                    {project.status}
+                  </span>
+                </div>
+                <h3 className="font-header text-lg font-bold text-undp-dark-blue mb-2 group-hover:text-undp-blue transition-colors">
+                  {project.title}
+                </h3>
+                <p className="text-text-dark text-sm mb-4">{project.description}</p>
+                <Link
+                  href="/portfolio"
+                  className="inline-flex items-center text-sm font-semibold text-undp-blue hover:text-undp-dark-blue group-hover:gap-2 transition-all"
+                >
+                  Learn more
+                  <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={14} />
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How We Support */}
+      <section className="section-padding bg-white">
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-12"
+          >
+            <h2 className="font-header text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
+              <span className="gradient-text">How We Support Government & UNDP Projects</span>
+            </h2>
+          </motion.div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 px-4 sm:px-0">
+            {[
+              { step: '1', title: 'Request Support', desc: 'Submit your service request through our guided form' },
+              { step: '2', title: 'Triage & Scoping', desc: 'We review and scope your needs with initial discussion' },
+              { step: '3', title: 'Approval & Assignment', desc: 'Internal approval and team assignment process' },
+              { step: '4', title: 'Delivery & Support', desc: 'Service delivery with ongoing support and monitoring' },
+            ].map((item, index) => (
+              <motion.div
+                key={item.step}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                className="text-center"
+              >
+                <div className="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-undp-blue to-undp-dark-blue rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-lg sm:text-xl">
+                  {item.step}
+                </div>
+                <h3 className="font-header text-base sm:text-lg font-bold text-undp-dark-blue mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-text-dark text-xs sm:text-sm px-2">{item.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Strategic Focus Grid */}
-      <section className="section-padding bg-white relative">
+      <section className="section-padding bg-gradient-to-br from-white via-bg-light to-white relative">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-undp-blue/5 to-transparent"></div>
         <div className="max-w-7xl mx-auto relative z-10">
           <motion.div
@@ -122,6 +286,55 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Upcoming Events Banner */}
+      {upcomingEvents.length > 0 && (
+        <section className="section-padding bg-gradient-to-br from-undp-blue/10 to-undp-dark-blue/10">
+          <div className="max-w-7xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="text-center mb-8"
+            >
+              <h2 className="font-header text-2xl sm:text-3xl font-bold text-undp-dark-blue mb-2">
+                Upcoming Events
+              </h2>
+              <Link href="/media-events" className="inline-flex items-center text-sm font-semibold text-undp-blue hover:text-undp-dark-blue">
+                View all events
+                <ArrowRight className="ml-2" size={16} />
+              </Link>
+            </motion.div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {upcomingEvents.map((event, index) => (
+                <motion.div
+                  key={event.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  className="card-modern"
+                >
+                  <div className="flex items-center space-x-2 mb-3">
+                    <Calendar className="text-undp-blue" size={18} />
+                    <span className="text-xs font-semibold text-undp-blue bg-undp-blue/10 px-2 py-1 rounded">
+                      {event.type}
+                    </span>
+                  </div>
+                  <h3 className="font-header text-lg font-bold text-undp-dark-blue mb-2">
+                    {event.title}
+                  </h3>
+                  <p className="text-text-dark text-sm mb-3">{event.description}</p>
+                  <div className="text-xs text-gray-600">
+                    {format(parseISO(event.date), 'MMM d, yyyy')}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Quick Links Section */}
       <section className="section-padding bg-gradient-to-br from-bg-light via-white to-bg-light relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,110,176,0.05),transparent)]"></div>
@@ -131,15 +344,15 @@ export default function Home() {
               whileHover={{ y: -8 }}
               transition={{ duration: 0.3 }}
             >
-              <Link href="/knowledge" className="card-glass group block h-full">
+              <Link href="/services" className="card-glass group block h-full">
                 <div className="w-12 h-12 bg-gradient-to-br from-undp-blue to-undp-dark-blue rounded-xl flex items-center justify-center mb-4 shadow-lg">
-                  <ArrowRight className="text-white" size={24} />
+                  <Package className="text-white" size={24} />
                 </div>
                 <h3 className="font-header text-2xl font-bold text-undp-dark-blue mb-3 group-hover:gradient-text transition-all">
-                  Knowledge & Tools
+                  Services & Products
                 </h3>
                 <p className="text-text-dark mb-6 leading-relaxed">
-                  Access frameworks, guidelines, and tools for digital innovation
+                  Explore our comprehensive services and reusable products
                 </p>
                 <span className="text-undp-blue font-semibold text-sm inline-flex items-center group-hover:gap-2 transition-all">
                   Explore Resources
@@ -154,13 +367,13 @@ export default function Home() {
             >
               <Link href="/portfolio" className="card-glass group block h-full">
                 <div className="w-12 h-12 bg-gradient-to-br from-undp-blue to-undp-dark-blue rounded-xl flex items-center justify-center mb-4 shadow-lg">
-                  <ArrowRight className="text-white" size={24} />
+                  <Target className="text-white" size={24} />
                 </div>
                 <h3 className="font-header text-2xl font-bold text-undp-dark-blue mb-3 group-hover:gradient-text transition-all">
-                  Portfolio Repository
+                  Portfolio
                 </h3>
                 <p className="text-text-dark mb-6 leading-relaxed">
-                  Browse reusable technical assets and code repositories
+                  Browse our project portfolio and case studies
                 </p>
                 <span className="text-undp-blue font-semibold text-sm inline-flex items-center group-hover:gap-2 transition-all">
                   View Portfolio
@@ -173,18 +386,18 @@ export default function Home() {
               whileHover={{ y: -8 }}
               transition={{ duration: 0.3 }}
             >
-              <Link href="/projects" className="card-glass group block h-full">
+              <Link href="/learning" className="card-glass group block h-full">
                 <div className="w-12 h-12 bg-gradient-to-br from-undp-blue to-undp-dark-blue rounded-xl flex items-center justify-center mb-4 shadow-lg">
-                  <ArrowRight className="text-white" size={24} />
+                  <Users className="text-white" size={24} />
                 </div>
                 <h3 className="font-header text-2xl font-bold text-undp-dark-blue mb-3 group-hover:gradient-text transition-all">
-                  Project Case Studies
+                  Learning & Capacity
                 </h3>
                 <p className="text-text-dark mb-6 leading-relaxed">
-                  Learn from ongoing collaborations and digital initiatives
+                  Access courses, programs, and learning resources
                 </p>
                 <span className="text-undp-blue font-semibold text-sm inline-flex items-center group-hover:gap-2 transition-all">
-                  See Projects
+                  Explore Learning
                   <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={16} />
                 </span>
               </Link>
@@ -195,4 +408,3 @@ export default function Home() {
     </div>
   )
 }
-

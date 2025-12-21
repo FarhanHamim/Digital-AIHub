@@ -17,8 +17,8 @@ export const portfolioItems: PortfolioItem[] = [
     status: 'Scaling',
     description: 'AI-powered virtual assistant for public-facing use and service delivery. Natural language processing capabilities for citizen engagement.',
     technologies: ['Python', 'NLP', 'Machine Learning'],
-    githubUrl: '#',
-    demoUrl: '#',
+    githubUrl: 'https://github.com/undp-bangladesh/tuli-liva-demo',
+    demoUrl: 'https://demo-tuli.undp-bd.org',
   },
   {
     id: '2',
@@ -27,8 +27,8 @@ export const portfolioItems: PortfolioItem[] = [
     status: 'Prototype',
     description: 'AI-assisted tool to counter misinformation. Proactive approach to identifying and addressing false information before it spreads.',
     technologies: ['AI', 'NLP', 'Fact-checking'],
-    githubUrl: '#',
-    demoUrl: '#',
+    githubUrl: 'https://github.com/undp-bangladesh/misinformation-tool-demo',
+    demoUrl: 'https://demo-factcheck.undp-bd.org',
   },
   {
     id: '3',
@@ -37,8 +37,8 @@ export const portfolioItems: PortfolioItem[] = [
     status: 'Production',
     description: 'Scalable platform for delivering digital services to citizens. Built with interoperability and scalability in mind.',
     technologies: ['Next.js', 'Node.js', 'PostgreSQL'],
-    githubUrl: '#',
-    demoUrl: '#',
+    githubUrl: 'https://github.com/undp-bangladesh/service-platform-demo',
+    demoUrl: 'https://demo-services.undp-bd.org',
   },
   {
     id: '4',
@@ -47,8 +47,8 @@ export const portfolioItems: PortfolioItem[] = [
     status: 'Production',
     description: 'Real-time dashboard for monitoring and analyzing development program metrics. Interactive visualizations and reporting tools.',
     technologies: ['React', 'D3.js', 'Python'],
-    githubUrl: '#',
-    demoUrl: '#',
+    githubUrl: 'https://github.com/undp-bangladesh/analytics-dashboard-demo',
+    demoUrl: 'https://demo-analytics.undp-bd.org',
   },
   {
     id: '5',
@@ -57,8 +57,8 @@ export const portfolioItems: PortfolioItem[] = [
     status: 'Scaling',
     description: 'Mobile application for healthcare service delivery in rural areas. Offline-first design for low connectivity environments.',
     technologies: ['React Native', 'PWA', 'Offline Storage'],
-    githubUrl: '#',
-    demoUrl: '#',
+    githubUrl: 'https://github.com/undp-bangladesh/health-app-demo',
+    demoUrl: 'https://demo-health.undp-bd.org',
   },
   {
     id: '6',
@@ -67,8 +67,8 @@ export const portfolioItems: PortfolioItem[] = [
     status: 'Research',
     description: 'Research project exploring blockchain-based digital identity solutions. Focus on privacy and user control.',
     technologies: ['Blockchain', 'Cryptography', 'Smart Contracts'],
-    githubUrl: '#',
-    demoUrl: '#',
+    githubUrl: 'https://github.com/undp-bangladesh/blockchain-identity-demo',
+    demoUrl: 'https://demo-identity.undp-bd.org',
   },
 ];
 

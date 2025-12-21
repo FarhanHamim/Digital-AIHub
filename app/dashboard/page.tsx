@@ -18,7 +18,8 @@ import {
   Phone,
   MapPin,
   Edit,
-  Settings
+  Settings,
+  Briefcase
 } from 'lucide-react'
 import Link from 'next/link'
 
@@ -354,7 +355,7 @@ export default function Dashboard() {
                         </div>
                       </div>
                       <Link
-                        href={`/knowledge#${resource.id}`}
+                        href={`/learning#${resource.id}`}
                         className="text-undp-blue hover:text-undp-dark-blue ml-2"
                       >
                         <FileText size={18} />
@@ -375,13 +376,20 @@ export default function Dashboard() {
               <h3 className="font-header text-xl font-bold text-undp-dark-blue mb-6">
                 Quick Actions
               </h3>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
                 <Link
-                  href="/knowledge"
+                  href="/learning"
                   className="flex flex-col items-center p-4 rounded-xl bg-gradient-to-br from-undp-blue/10 to-undp-dark-blue/10 hover:from-undp-blue/20 hover:to-undp-dark-blue/20 transition-all group"
                 >
                   <BookOpen className="text-undp-blue mb-2 group-hover:scale-110 transition-transform" size={24} />
                   <span className="text-sm font-semibold text-text-dark text-center">Browse Resources</span>
+                </Link>
+                <Link
+                  href="/dashboard/assignments"
+                  className="flex flex-col items-center p-4 rounded-xl bg-gradient-to-br from-undp-blue/10 to-undp-dark-blue/10 hover:from-undp-blue/20 hover:to-undp-dark-blue/20 transition-all group"
+                >
+                  <Briefcase className="text-undp-blue mb-2 group-hover:scale-110 transition-transform" size={24} />
+                  <span className="text-sm font-semibold text-text-dark text-center">My Assignments</span>
                 </Link>
                 <Link
                   href="/request-support"
@@ -398,11 +406,18 @@ export default function Dashboard() {
                   <span className="text-sm font-semibold text-text-dark text-center">View Portfolio</span>
                 </Link>
                 <Link
-                  href="/events"
+                  href="/media-events"
                   className="flex flex-col items-center p-4 rounded-xl bg-gradient-to-br from-undp-blue/10 to-undp-dark-blue/10 hover:from-undp-blue/20 hover:to-undp-dark-blue/20 transition-all group"
                 >
                   <Calendar className="text-undp-blue mb-2 group-hover:scale-110 transition-transform" size={24} />
                   <span className="text-sm font-semibold text-text-dark text-center">View Events</span>
+                </Link>
+                <Link
+                  href="/dashboard/management"
+                  className="flex flex-col items-center p-4 rounded-xl bg-gradient-to-br from-undp-blue/10 to-undp-dark-blue/10 hover:from-undp-blue/20 hover:to-undp-dark-blue/20 transition-all group"
+                >
+                  <TrendingUp className="text-undp-blue mb-2 group-hover:scale-110 transition-transform" size={24} />
+                  <span className="text-sm font-semibold text-text-dark text-center">Management View</span>
                 </Link>
               </div>
             </motion.div>
@@ -474,7 +489,7 @@ export default function Dashboard() {
                   <h4 className="font-semibold text-text-dark mb-2">{resource.title}</h4>
                   <p className="text-xs text-gray-500 mb-3">Saved {resource.savedDate}</p>
                   <Link
-                    href={`/knowledge#${resource.id}`}
+                    href={`/learning#${resource.id}`}
                     className="text-sm font-semibold text-undp-blue hover:text-undp-dark-blue inline-flex items-center space-x-1"
                   >
                     <span>View Resource</span>

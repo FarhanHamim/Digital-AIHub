@@ -1,0 +1,107 @@
+%PDF-1.4
+1 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Kids [3 0 R]
+/Count 1
+>>
+endobj
+3 0 obj
+<<
+/Type /Page
+/Parent 2 0 R
+/MediaBox [0 0 612 792]
+/Contents 4 0 R
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+>>
+>>
+>>
+endobj
+4 0 obj
+<<
+/Length 1373
+>>
+stream
+BT
+/F1 24 Tf
+100 700 Td
+(Responsible AI Framework) Tj
+0 -30 Td
+/F2 12 Tf
+(UNDP Digital & AI Hub - Bangladesh) Tj 0 -20 Td
+() Tj 0 -20 Td
+(RESPONSIBLE AI FRAMEWORK) Tj 0 -20 Td
+() Tj 0 -20 Td
+(Overview) Tj 0 -20 Td
+(This framework provides guidelines for developing and deploying) Tj 0 -20 Td
+(AI systems that are ethical, transparent, and aligned with) Tj 0 -20 Td
+(sustainable development goals.) Tj 0 -20 Td
+() Tj 0 -20 Td
+(Key Principles:) Tj 0 -20 Td
+(1. Human-Centered Design) Tj 0 -20 Td
+(   - Prioritize human welfare and dignity) Tj 0 -20 Td
+(   - Ensure accessibility and inclusivity) Tj 0 -20 Td
+(   - Respect user autonomy and consent) Tj 0 -20 Td
+() Tj 0 -20 Td
+(2. Fairness and Non-Discrimination) Tj 0 -20 Td
+(   - Mitigate algorithmic bias) Tj 0 -20 Td
+(   - Ensure equitable outcomes) Tj 0 -20 Td
+(   - Regular bias audits) Tj 0 -20 Td
+() Tj 0 -20 Td
+(3. Transparency and Explainability) Tj 0 -20 Td
+(   - Clear documentation of AI systems) Tj 0 -20 Td
+(   - Explainable decision-making processes) Tj 0 -20 Td
+(   - Open communication about capabilities and limitations) Tj 0 -20 Td
+() Tj 0 -20 Td
+(4. Privacy and Security) Tj 0 -20 Td
+(   - Data protection and privacy safeguards) Tj 0 -20 Td
+(   - Secure data handling practices) Tj 0 -20 Td
+(   - User data rights and control) Tj 0 -20 Td
+() Tj 0 -20 Td
+(5. Accountability and Governance) Tj 0 -20 Td
+(   - Clear responsibility frameworks) Tj 0 -20 Td
+(   - Regular monitoring and assessment) Tj 0 -20 Td
+(   - Mechanisms for redress) Tj 0 -20 Td
+() Tj 0 -20 Td
+(Implementation Guidelines:) Tj 0 -20 Td
+(- Conduct impact assessments before deployment) Tj 0 -20 Td
+(- Establish governance structures) Tj 0 -20 Td
+(- Regular monitoring and evaluation) Tj 0 -20 Td
+(- Continuous improvement processes) Tj 0 -20 Td
+() Tj 0 -20 Td
+(Contact: info.bd@undp.org) Tj 0 -20 Td
+ET
+endstream
+endobj
+xref
+0 5
+0000000000 65535 f
+0000000009 00000 n
+0000000058 00000 n
+0000000115 00000 n
+0000000300 00000 n
+trailer
+<<
+/Size 5
+/Root 1 0 R
+>>
+startxref
+1673
+%%EOF

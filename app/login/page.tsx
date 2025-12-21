@@ -100,14 +100,15 @@ export default function Login() {
           className="text-center mb-8"
         >
           <Link href="/" className="inline-block mb-6">
-            <div className="relative h-16 w-auto flex items-center justify-center mx-auto">
+            <div className="relative h-14 sm:h-16 w-auto flex items-center justify-center mx-auto">
               <Image
                 src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/UNDP_logo.svg/1011px-UNDP_logo.svg.png"
                 alt="UNDP Logo"
                 width={160}
                 height={64}
-                className="object-contain h-full w-auto"
+                className="object-contain h-full w-auto max-h-[64px]"
                 priority
+                sizes="(max-width: 640px) 140px, 160px"
               />
             </div>
           </Link>

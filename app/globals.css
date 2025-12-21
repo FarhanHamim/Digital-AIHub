@@ -3,12 +3,33 @@
 @tailwind utilities;
 
 @layer base {
+  * {
+    @apply touch-manipulation;
+  }
+  
+  html {
+    @apply scroll-smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  
   body {
     @apply text-text-dark bg-gradient-to-br from-white via-bg-light to-white;
+    @apply text-sm sm:text-base;
+    overflow-x: hidden;
   }
   
   h1, h2, h3, h4, h5, h6 {
     @apply font-header;
+  }
+  
+  /* Improve touch targets */
+  button, a {
+    @apply min-h-[44px] min-w-[44px];
+  }
+  
+  /* Prevent text overflow */
+  p, span, div {
+    @apply break-words;
   }
 }
 
@@ -26,11 +47,11 @@
   }
   
   .btn-primary {
-    @apply bg-gradient-to-r from-undp-blue to-undp-dark-blue text-white px-6 py-3 sm:px-8 sm:py-4 rounded-lg sm:rounded-xl text-sm sm:text-base font-semibold shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-105 hover:from-undp-dark-blue hover:to-undp-blue active:scale-95;
+    @apply bg-gradient-to-r from-undp-blue to-undp-dark-blue text-white px-4 py-2.5 sm:px-6 sm:py-3 md:px-8 md:py-4 rounded-lg sm:rounded-xl text-sm sm:text-base font-semibold shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-105 hover:from-undp-dark-blue hover:to-undp-blue active:scale-95 touch-manipulation min-h-[44px] sm:min-h-0;
   }
   
   .btn-secondary {
-    @apply bg-white/90 backdrop-blur-sm text-undp-blue border-2 border-undp-blue/30 px-6 py-3 sm:px-8 sm:py-4 rounded-lg sm:rounded-xl text-sm sm:text-base font-semibold shadow-md transition-all duration-300 hover:bg-undp-blue hover:text-white hover:border-undp-blue hover:shadow-xl hover:scale-105 active:scale-95;
+    @apply bg-white/90 backdrop-blur-sm text-undp-blue border-2 border-undp-blue/30 px-4 py-2.5 sm:px-6 sm:py-3 md:px-8 md:py-4 rounded-lg sm:rounded-xl text-sm sm:text-base font-semibold shadow-md transition-all duration-300 hover:bg-undp-blue hover:text-white hover:border-undp-blue hover:shadow-xl hover:scale-105 active:scale-95 touch-manipulation min-h-[44px] sm:min-h-0;
   }
   
   .gradient-text {
@@ -38,7 +59,66 @@
   }
   
   .section-padding {
-    @apply py-12 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-8;
+    @apply py-8 sm:py-12 md:py-16 lg:py-24 px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* Mobile-specific improvements */
+  @media (max-width: 640px) {
+    .card-modern,
+    .card-glass,
+    .card {
+      @apply p-4;
+    }
+    
+    /* Ensure readable text on mobile */
+    p, li, span {
+      @apply text-sm leading-relaxed;
+    }
+    
+    /* Better spacing on mobile */
+    h1 {
+      @apply text-2xl sm:text-3xl;
+    }
+    
+    h2 {
+      @apply text-xl sm:text-2xl;
+    }
+    
+    h3 {
+      @apply text-lg sm:text-xl;
+    }
+  }
+  
+  /* Prevent horizontal scroll */
+  @media (max-width: 640px) {
+    body {
+      overflow-x: hidden;
+    }
+    
+    * {
+      max-width: 100%;
+    }
+  }
+  
+  /* Hide scrollbar for navbar */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Smooth transitions for navbar */
+  nav a, nav button {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Ensure text doesn't get cut off */
+  nav a {
+    text-rendering: optimizeLegibility;
   }
 }
 

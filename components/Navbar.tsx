@@ -5,16 +5,21 @@ import Image from 'next/image'
 import { usePathname, useRouter } from 'next/navigation'
 import { useState, useEffect, useRef } from 'react'
 import { Menu, X, LogIn, User, ChevronDown } from 'lucide-react'
+import SiteSearch from './SiteSearch'
 
 const navLinks = [
   { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
-  { href: '/knowledge', label: 'Knowledge & Tools' },
+  { href: '/about', label: 'About DAI' },
+  { href: '/services', label: 'Services & Products' },
   { href: '/portfolio', label: 'Portfolio' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/events', label: 'Events' },
-  { href: '/request-support', label: 'Request Support', requireAuth: true },
-]
+  { href: '/achievements', label: 'Achievements' },
+  { href: '/media-events', label: 'Media & Events' },
+  { href: '/learning', label: 'Learning' },
+  { href: '/partners', label: 'Partners' },
+  { href: '/clients', label: 'Current Clients' },
+  { href: '/pipeline', label: 'Innovation Pipeline' },
+  { href: '/request-support', label: 'Request Support' },
+] as const
 
 export default function Navbar() {
   const pathname = usePathname()
@@ -79,89 +84,94 @@ export default function Navbar() {
   }, [profileMenuOpen])
 
   return (
-    <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-200/50 shadow-lg">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16 sm:h-20">
-          <Link href="/" className="flex items-center space-x-2 sm:space-x-3 group flex-shrink-0">
-            <div className="relative h-10 w-auto sm:h-12 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+    <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-lg border-b border-gray-200 shadow-md">
+      <div className="w-full mx-auto px-2 sm:px-3 lg:px-4">
+        <div className="flex justify-between items-center h-16 lg:h-18 gap-1.5 lg:gap-2">
+          {/* Logo Section */}
+          <Link href="/" className="flex items-center space-x-1.5 sm:space-x-2 group flex-shrink-0 z-10">
+            <div className="relative h-8 w-auto sm:h-9 lg:h-10 flex items-center justify-center group-hover:opacity-90 transition-opacity duration-200">
               <Image
                 src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/UNDP_logo.svg/1011px-UNDP_logo.svg.png"
                 alt="UNDP Logo"
-                width={120}
-                height={48}
-                className="object-contain h-full w-auto"
+                width={90}
+                height={36}
+                className="object-contain h-full w-auto max-h-[36px] lg:max-h-[40px]"
                 priority
-                style={{ maxHeight: '48px', height: 'auto' }}
+                sizes="(max-width: 640px) 80px, 90px"
               />
             </div>
-            <span className="font-header font-bold text-base sm:text-lg lg:text-xl bg-gradient-to-r from-undp-blue to-undp-dark-blue bg-clip-text text-transparent hidden sm:inline-block">
+            <span className="font-header font-bold text-xs sm:text-sm lg:text-base bg-gradient-to-r from-undp-blue to-undp-dark-blue bg-clip-text text-transparent hidden sm:inline-block whitespace-nowrap">
               Digital & AI Hub
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-1 xl:space-x-2">
-            {navLinks.map((link) => {
-              // Hide Request Support link if user is not logged in
-              if (link.requireAuth && !isLoggedIn) {
-                return null
-              }
-              const isActive = pathname === link.href
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`px-3 xl:px-5 py-2 rounded-lg text-xs xl:text-sm font-semibold transition-all duration-300 whitespace-nowrap ${
-                    isActive
-                      ? 'bg-gradient-to-r from-undp-blue to-undp-dark-blue text-white shadow-lg scale-105'
-                      : 'text-text-dark hover:bg-undp-blue/10 hover:text-undp-blue hover:scale-105'
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              )
-            })}
+          {/* Desktop Navigation - Centered */}
+          <div className="hidden lg:flex items-center flex-1 justify-center min-w-0 mx-2">
+            <nav className="flex items-center gap-0.5 xl:gap-1 w-full justify-center" aria-label="Main navigation">
+              {navLinks.map((link) => {
+                const isActive = pathname === link.href
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={`px-2 xl:px-2.5 py-2 rounded-md text-[11px] xl:text-xs font-medium transition-all duration-200 whitespace-nowrap flex-shrink-0 ${
+                      isActive
+                        ? 'bg-gradient-to-r from-undp-blue to-undp-dark-blue text-white shadow-sm'
+                        : 'text-gray-700 hover:text-undp-blue hover:bg-undp-blue/5 active:bg-undp-blue/10'
+                    }`}
+                    title={link.label}
+                  >
+                    {link.label}
+                  </Link>
+                )
+              })}
+            </nav>
+          </div>
+
+          {/* Right Side Actions */}
+          <div className="hidden lg:flex items-center gap-1 flex-shrink-0">
+            <SiteSearch />
             {isLoggedIn ? (
               <div className="relative" ref={profileMenuRef}>
                 <button
                   onClick={() => setProfileMenuOpen(!profileMenuOpen)}
-                  className={`px-3 xl:px-5 py-2 rounded-lg text-xs xl:text-sm font-semibold transition-all duration-300 inline-flex items-center space-x-1 xl:space-x-2 whitespace-nowrap ${
+                  className={`px-2.5 py-2 rounded-md text-[11px] xl:text-xs font-semibold transition-all duration-200 inline-flex items-center gap-1 whitespace-nowrap ${
                     pathname === '/dashboard'
-                      ? 'bg-gradient-to-r from-undp-blue to-undp-dark-blue text-white shadow-lg scale-105'
-                      : 'bg-gradient-to-r from-undp-blue to-undp-dark-blue text-white hover:from-undp-dark-blue hover:to-undp-blue shadow-md hover:shadow-lg hover:scale-105'
+                      ? 'bg-gradient-to-r from-undp-blue to-undp-dark-blue text-white shadow-md'
+                      : 'bg-gradient-to-r from-undp-blue to-undp-dark-blue text-white hover:from-undp-dark-blue hover:to-undp-blue shadow-sm hover:shadow-md'
                   }`}
                 >
-                  <User size={14} className="xl:w-4 xl:h-4" />
-                  <span className="hidden sm:inline">Profile</span>
-                  <ChevronDown size={12} className={`transition-transform ${profileMenuOpen ? 'rotate-180' : ''}`} />
+                  <User size={14} />
+                  <span>Profile</span>
+                  <ChevronDown size={12} className={`transition-transform duration-200 ${profileMenuOpen ? 'rotate-180' : ''}`} />
                 </button>
                 {profileMenuOpen && (
-                  <div className="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-gray-200 py-2 z-50">
+                  <div className="absolute right-0 mt-2 w-52 bg-white rounded-lg shadow-lg border border-gray-200 py-1.5 z-50">
                     <Link
                       href="/dashboard"
                       onClick={() => setProfileMenuOpen(false)}
-                      className="block px-4 py-2 text-sm text-text-dark hover:bg-undp-blue/10 hover:text-undp-blue transition-colors"
+                      className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-undp-blue/5 hover:text-undp-blue transition-colors"
                     >
                       Dashboard
                     </Link>
                     <Link
                       href="/dashboard/edit-profile"
                       onClick={() => setProfileMenuOpen(false)}
-                      className="block px-4 py-2 text-sm text-text-dark hover:bg-undp-blue/10 hover:text-undp-blue transition-colors"
+                      className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-undp-blue/5 hover:text-undp-blue transition-colors"
                     >
                       Edit Profile
                     </Link>
                     <Link
                       href="/dashboard/settings"
                       onClick={() => setProfileMenuOpen(false)}
-                      className="block px-4 py-2 text-sm text-text-dark hover:bg-undp-blue/10 hover:text-undp-blue transition-colors"
+                      className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-undp-blue/5 hover:text-undp-blue transition-colors"
                     >
                       Settings
                     </Link>
-                    <div className="border-t border-gray-200 my-2"></div>
+                    <div className="border-t border-gray-200 my-1.5"></div>
                     <button
                       onClick={handleLogout}
-                      className="w-full text-left px-4 py-2 text-sm text-undp-red hover:bg-red-50 transition-colors"
+                      className="w-full text-left px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors"
                     >
                       Logout
                     </button>
@@ -171,13 +181,13 @@ export default function Navbar() {
             ) : (
               <Link
                 href="/login"
-                className={`px-3 xl:px-5 py-2 rounded-lg text-xs xl:text-sm font-semibold transition-all duration-300 inline-flex items-center space-x-1 xl:space-x-2 whitespace-nowrap ${
+                className={`px-2.5 py-2 rounded-md text-[11px] xl:text-xs font-semibold transition-all duration-200 inline-flex items-center gap-1 whitespace-nowrap ${
                   pathname === '/login'
-                    ? 'bg-gradient-to-r from-undp-blue to-undp-dark-blue text-white shadow-lg scale-105'
-                    : 'bg-gradient-to-r from-undp-blue to-undp-dark-blue text-white hover:from-undp-dark-blue hover:to-undp-blue shadow-md hover:shadow-lg hover:scale-105'
+                    ? 'bg-gradient-to-r from-undp-blue to-undp-dark-blue text-white shadow-md'
+                    : 'bg-gradient-to-r from-undp-blue to-undp-dark-blue text-white hover:from-undp-dark-blue hover:to-undp-blue shadow-sm hover:shadow-md'
                 }`}
               >
-                <LogIn size={14} className="xl:w-4 xl:h-4" />
+                <LogIn size={14} />
                 <span>Login</span>
               </Link>
             )}
@@ -185,31 +195,32 @@ export default function Navbar() {
 
           {/* Mobile menu button */}
           <button
-            className="md:hidden p-2 rounded-md text-text-dark hover:bg-bg-light"
+            className="lg:hidden p-2.5 rounded-md text-gray-700 hover:bg-gray-100 active:bg-gray-200 touch-manipulation min-h-[44px] min-w-[44px] flex items-center justify-center transition-colors duration-200"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle mobile menu"
+            aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {mobileMenuOpen ? <X size={24} className="text-gray-700" /> : <Menu size={24} className="text-gray-700" />}
           </button>
         </div>
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <div className="md:hidden pb-4 space-y-1">
+          <div className="lg:hidden pb-4 pt-2 space-y-1 max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-gray-200 mt-1">
+            <div className="px-2 mb-3 pt-2">
+              <SiteSearch />
+            </div>
             {navLinks.map((link) => {
-              // Hide Request Support link if user is not logged in
-              if (link.requireAuth && !isLoggedIn) {
-                return null
-              }
               const isActive = pathname === link.href
               return (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`block px-4 py-2 rounded-md text-sm font-medium ${
+                  className={`block px-4 py-3 rounded-md text-sm font-medium transition-all duration-200 min-h-[44px] flex items-center ${
                     isActive
-                      ? 'bg-undp-blue text-white'
-                      : 'text-text-dark hover:bg-bg-light'
+                      ? 'bg-gradient-to-r from-undp-blue to-undp-dark-blue text-white shadow-sm'
+                      : 'text-gray-700 hover:bg-gray-50 active:bg-undp-blue/10'
                   }`}
                 >
                   {link.label}
@@ -221,13 +232,13 @@ export default function Navbar() {
                 <Link
                   href="/dashboard"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`block px-4 py-2 rounded-md text-sm font-semibold mt-2 ${
+                  className={`block px-4 py-3 rounded-md text-sm font-semibold mt-2 min-h-[44px] flex items-center transition-all duration-200 ${
                     pathname === '/dashboard'
-                      ? 'bg-gradient-to-r from-undp-blue to-undp-dark-blue text-white'
-                      : 'bg-gradient-to-r from-undp-blue to-undp-dark-blue text-white'
+                      ? 'bg-gradient-to-r from-undp-blue to-undp-dark-blue text-white shadow-sm'
+                      : 'bg-gradient-to-r from-undp-blue to-undp-dark-blue text-white hover:from-undp-dark-blue hover:to-undp-blue'
                   }`}
                 >
-                  <span className="inline-flex items-center space-x-2">
+                  <span className="inline-flex items-center gap-2">
                     <User size={16} />
                     <span>Dashboard</span>
                   </span>
@@ -237,7 +248,7 @@ export default function Navbar() {
                     setMobileMenuOpen(false)
                     handleLogout()
                   }}
-                  className="block w-full text-left px-4 py-2 rounded-md text-sm font-semibold mt-2 text-undp-red hover:bg-red-50"
+                  className="block w-full text-left px-4 py-3 rounded-md text-sm font-semibold mt-2 text-red-600 hover:bg-red-50 active:bg-red-100 transition-colors duration-200 min-h-[44px] flex items-center"
                 >
                   Logout
                 </button>
@@ -246,13 +257,13 @@ export default function Navbar() {
               <Link
                 href="/login"
                 onClick={() => setMobileMenuOpen(false)}
-                className={`block px-4 py-2 rounded-md text-sm font-semibold mt-2 ${
+                className={`block px-4 py-3 rounded-md text-sm font-semibold mt-2 min-h-[44px] flex items-center transition-all duration-200 ${
                   pathname === '/login'
-                    ? 'bg-gradient-to-r from-undp-blue to-undp-dark-blue text-white'
-                    : 'bg-gradient-to-r from-undp-blue to-undp-dark-blue text-white'
+                    ? 'bg-gradient-to-r from-undp-blue to-undp-dark-blue text-white shadow-sm'
+                    : 'bg-gradient-to-r from-undp-blue to-undp-dark-blue text-white hover:from-undp-dark-blue hover:to-undp-blue'
                 }`}
               >
-                <span className="inline-flex items-center space-x-2">
+                <span className="inline-flex items-center gap-2">
                   <LogIn size={16} />
                   <span>Login</span>
                 </span>

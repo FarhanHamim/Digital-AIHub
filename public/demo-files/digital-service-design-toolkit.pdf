@@ -1,0 +1,116 @@
+%PDF-1.4
+1 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Kids [3 0 R]
+/Count 1
+>>
+endobj
+3 0 obj
+<<
+/Type /Page
+/Parent 2 0 R
+/MediaBox [0 0 612 792]
+/Contents 4 0 R
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+>>
+>>
+>>
+endobj
+4 0 obj
+<<
+/Length 1423
+>>
+stream
+BT
+/F1 24 Tf
+100 700 Td
+(Digital Service Design Toolkit) Tj
+0 -30 Td
+/F2 12 Tf
+(UNDP Digital & AI Hub - Bangladesh) Tj 0 -20 Td
+() Tj 0 -20 Td
+(DIGITAL SERVICE DESIGN TOOLKIT) Tj 0 -20 Td
+() Tj 0 -20 Td
+(Introduction) Tj 0 -20 Td
+(A comprehensive toolkit for designing user-centered digital services) Tj 0 -20 Td
+(that meet the needs of citizens and government agencies.) Tj 0 -20 Td
+() Tj 0 -20 Td
+(Design Principles:) Tj 0 -20 Td
+(1. User-Centered Approach) Tj 0 -20 Td
+(   - Understand user needs and contexts) Tj 0 -20 Td
+(   - Involve users throughout the design process) Tj 0 -20 Td
+(   - Test with real users) Tj 0 -20 Td
+() Tj 0 -20 Td
+(2. Accessibility First) Tj 0 -20 Td
+(   - Design for all users) Tj 0 -20 Td
+(   - Follow WCAG guidelines) Tj 0 -20 Td
+(   - Ensure multi-language support) Tj 0 -20 Td
+() Tj 0 -20 Td
+(3. Mobile-First Design) Tj 0 -20 Td
+(   - Prioritize mobile experience) Tj 0 -20 Td
+(   - Responsive design patterns) Tj 0 -20 Td
+(   - Offline capabilities) Tj 0 -20 Td
+() Tj 0 -20 Td
+(4. Security and Privacy) Tj 0 -20 Td
+(   - Data protection by design) Tj 0 -20 Td
+(   - Secure authentication) Tj 0 -20 Td
+(   - Privacy-preserving features) Tj 0 -20 Td
+() Tj 0 -20 Td
+(Toolkit Components:) Tj 0 -20 Td
+(- User Research Templates) Tj 0 -20 Td
+(- Persona Development Guides) Tj 0 -20 Td
+(- Journey Mapping Tools) Tj 0 -20 Td
+(- Prototyping Templates) Tj 0 -20 Td
+(- Usability Testing Checklists) Tj 0 -20 Td
+(- Accessibility Audit Forms) Tj 0 -20 Td
+() Tj 0 -20 Td
+(Design Process:) Tj 0 -20 Td
+(1. Discovery and Research) Tj 0 -20 Td
+(2. Ideation and Concept Development) Tj 0 -20 Td
+(3. Prototyping and Testing) Tj 0 -20 Td
+(4. Implementation Support) Tj 0 -20 Td
+(5. Continuous Improvement) Tj 0 -20 Td
+() Tj 0 -20 Td
+(Best Practices:) Tj 0 -20 Td
+(- Start with user needs, not technology) Tj 0 -20 Td
+(- Iterate based on feedback) Tj 0 -20 Td
+(- Design for scale from the start) Tj 0 -20 Td
+(- Ensure sustainability) Tj 0 -20 Td
+() Tj 0 -20 Td
+(Contact: info.bd@undp.org) Tj 0 -20 Td
+ET
+endstream
+endobj
+xref
+0 5
+0000000000 65535 f
+0000000009 00000 n
+0000000058 00000 n
+0000000115 00000 n
+0000000300 00000 n
+trailer
+<<
+/Size 5
+/Root 1 0 R
+>>
+startxref
+1723
+%%EOF

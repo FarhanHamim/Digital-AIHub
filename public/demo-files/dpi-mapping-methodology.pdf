@@ -1,0 +1,107 @@
+%PDF-1.4
+1 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Kids [3 0 R]
+/Count 1
+>>
+endobj
+3 0 obj
+<<
+/Type /Page
+/Parent 2 0 R
+/MediaBox [0 0 612 792]
+/Contents 4 0 R
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+>>
+>>
+>>
+endobj
+4 0 obj
+<<
+/Length 1258
+>>
+stream
+BT
+/F1 24 Tf
+100 700 Td
+(DPI Mapping Methodology) Tj
+0 -30 Td
+/F2 12 Tf
+(UNDP Digital & AI Hub - Bangladesh) Tj 0 -20 Td
+() Tj 0 -20 Td
+(DIGITAL PUBLIC INFRASTRUCTURE (DPI) MAPPING METHODOLOGY) Tj 0 -20 Td
+() Tj 0 -20 Td
+(Purpose) Tj 0 -20 Td
+(This methodology provides a systematic approach to mapping and) Tj 0 -20 Td
+(assessing Digital Public Infrastructure components in Bangladesh.) Tj 0 -20 Td
+() Tj 0 -20 Td
+(Mapping Framework:) Tj 0 -20 Td
+(1. Identification Phase) Tj 0 -20 Td
+(   - Inventory existing DPI components) Tj 0 -20 Td
+(   - Document system architectures) Tj 0 -20 Td
+(   - Map stakeholder relationships) Tj 0 -20 Td
+() Tj 0 -20 Td
+(2. Assessment Phase) Tj 0 -20 Td
+(   - Evaluate technical capabilities) Tj 0 -20 Td
+(   - Assess interoperability levels) Tj 0 -20 Td
+(   - Review governance structures) Tj 0 -20 Td
+() Tj 0 -20 Td
+(3. Gap Analysis) Tj 0 -20 Td
+(   - Identify missing components) Tj 0 -20 Td
+(   - Assess integration opportunities) Tj 0 -20 Td
+(   - Prioritize development needs) Tj 0 -20 Td
+() Tj 0 -20 Td
+(4. Documentation) Tj 0 -20 Td
+(   - Create comprehensive maps) Tj 0 -20 Td
+(   - Document findings and recommendations) Tj 0 -20 Td
+(   - Develop implementation roadmaps) Tj 0 -20 Td
+() Tj 0 -20 Td
+(Key Components:) Tj 0 -20 Td
+(- Identity Systems) Tj 0 -20 Td
+(- Payment Infrastructure) Tj 0 -20 Td
+(- Data Exchange Platforms) Tj 0 -20 Td
+(- Service Delivery Systems) Tj 0 -20 Td
+() Tj 0 -20 Td
+(Tools and Resources:) Tj 0 -20 Td
+(- DPI Assessment Toolkit) Tj 0 -20 Td
+(- Stakeholder Mapping Templates) Tj 0 -20 Td
+(- Technical Architecture Diagrams) Tj 0 -20 Td
+() Tj 0 -20 Td
+(For more information, visit our website or contact:) Tj 0 -20 Td
+(info.bd@undp.org) Tj 0 -20 Td
+ET
+endstream
+endobj
+xref
+0 5
+0000000000 65535 f
+0000000009 00000 n
+0000000058 00000 n
+0000000115 00000 n
+0000000300 00000 n
+trailer
+<<
+/Size 5
+/Root 1 0 R
+>>
+startxref
+1558
+%%EOF

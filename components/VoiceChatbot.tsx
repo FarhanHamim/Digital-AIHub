@@ -243,7 +243,6 @@ export default function VoiceChatbot() {
       'serbices': 'services',
       'serbice': 'service',
       'portpholio': 'portfolio',
-      'portpholio': 'portfolio',
       'achivements': 'achievements',
       'achivement': 'achievement',
       'partners': 'partners',
@@ -470,7 +469,7 @@ export default function VoiceChatbot() {
         project.title.toLowerCase().includes(searchTerm) ||
         project.description.toLowerCase().includes(searchTerm) ||
         project.partner.toLowerCase().includes(searchTerm) ||
-        project.sector.toLowerCase().includes(searchTerm)
+        project.status.toLowerCase().includes(searchTerm)
       ) {
         results.push({ title: project.title, url: `/portfolio/${project.id}`, type: 'Project' })
       }
@@ -492,7 +491,7 @@ export default function VoiceChatbot() {
       if (
         event.title.toLowerCase().includes(searchTerm) ||
         event.description.toLowerCase().includes(searchTerm) ||
-        event.location.toLowerCase().includes(searchTerm)
+        (event.location && event.location.toLowerCase().includes(searchTerm))
       ) {
         results.push({ title: event.title, url: `/media-events/events/${event.id}`, type: 'Event' })
       }
@@ -611,7 +610,7 @@ Try: "Go to services", "Search for AI", "What is DAI?"`
 
     // Stop speaking or listening
     if (lowerQuery.includes('stop')) {
-      if (lowerCommand.includes('speak') || lowerQuery.includes('talking') || lowerQuery.includes('quiet')) {
+      if (lowerQuery.includes('speak') || lowerQuery.includes('talking') || lowerQuery.includes('quiet')) {
         stopSpeaking()
         return 'Stopped speaking.'
       }

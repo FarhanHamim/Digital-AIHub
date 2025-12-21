@@ -3,7 +3,7 @@ import { Montserrat, Inter } from 'next/font/google'
 import './globals.css'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import AIAgent from '@/components/AIAgent'
+import VoiceChatbot from '@/components/VoiceChatbot'
 
 const montserrat = Montserrat({ 
   subsets: ['latin'],
@@ -41,7 +41,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        <AIAgent />
+        <VoiceChatbot />
       </body>
     </html>
   )

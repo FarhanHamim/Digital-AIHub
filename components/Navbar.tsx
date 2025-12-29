@@ -4,8 +4,9 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname, useRouter } from 'next/navigation'
 import { useState, useEffect, useRef } from 'react'
-import { Menu, X, LogIn, User, ChevronDown } from 'lucide-react'
+import { Menu, X, LogIn, User, ChevronDown, Shield } from 'lucide-react'
 import SiteSearch from './SiteSearch'
+import { isAdminLoggedIn, getAdminUser, logoutAdmin } from '@/lib/adminUtils'
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -28,12 +29,23 @@ export default function Navbar() {
   const [profileMenuOpen, setProfileMenuOpen] = useState(false)
   const profileMenuRef = useRef<HTMLDivElement>(null)
   const [isLoggedIn, setIsLoggedIn] = useState(false)
+  const [isAdmin, setIsAdmin] = useState(false)
+  const [adminUser, setAdminUser] = useState<any>(null)
 
   // Check login state from localStorage on mount and route changes
   useEffect(() => {
     const checkLoginStatus = () => {
       const loginStatus = localStorage.getItem('isLoggedIn')
       setIsLoggedIn(loginStatus === 'true')
+      
+      // Check admin login status
+      const adminLoggedIn = isAdminLoggedIn()
+      setIsAdmin(adminLoggedIn)
+      if (adminLoggedIn) {
+        setAdminUser(getAdminUser())
+      } else {
+        setAdminUser(null)
+      }
     }
     
     checkLoginStatus()
@@ -45,10 +57,16 @@ export default function Navbar() {
     window.addEventListener('login', checkLoginStatus)
     window.addEventListener('logout', checkLoginStatus)
     
+    // Listen for admin login/logout events
+    window.addEventListener('adminLogin', checkLoginStatus)
+    window.addEventListener('adminLogout', checkLoginStatus)
+    
     return () => {
       window.removeEventListener('storage', checkLoginStatus)
       window.removeEventListener('login', checkLoginStatus)
       window.removeEventListener('logout', checkLoginStatus)
+      window.removeEventListener('adminLogin', checkLoginStatus)
+      window.removeEventListener('adminLogout', checkLoginStatus)
     }
   }, [pathname]) // Re-check when pathname changes
 
@@ -64,6 +82,20 @@ export default function Navbar() {
     
     // Redirect to login page
     router.push('/login')
+  }
+
+  const handleAdminLogout = () => {
+    logoutAdmin()
+    setIsAdmin(false)
+    setAdminUser(null)
+    setProfileMenuOpen(false)
+    setMobileMenuOpen(false)
+    
+    // Dispatch custom event
+    window.dispatchEvent(new Event('adminLogout'))
+    
+    // Redirect to home page
+    router.push('/')
   }
 
   // Close profile menu when clicking outside
@@ -131,7 +163,44 @@ export default function Navbar() {
           {/* Right Side Actions */}
           <div className="hidden lg:flex items-center gap-1 flex-shrink-0">
             <SiteSearch />
-            {isLoggedIn ? (
+            {isAdmin ? (
+              <div className="relative" ref={profileMenuRef}>
+                <button
+                  onClick={() => setProfileMenuOpen(!profileMenuOpen)}
+                  className={`px-2.5 py-2 rounded-md text-[11px] xl:text-xs font-semibold transition-all duration-200 inline-flex items-center gap-1 whitespace-nowrap ${
+                    pathname === '/admin'
+                      ? 'bg-gradient-to-r from-red-600 to-red-700 text-white shadow-md'
+                      : 'bg-gradient-to-r from-red-600 to-red-700 text-white hover:from-red-700 hover:to-red-600 shadow-sm hover:shadow-md'
+                  }`}
+                >
+                  <Shield size={14} />
+                  <span>Admin</span>
+                  <ChevronDown size={12} className={`transition-transform duration-200 ${profileMenuOpen ? 'rotate-180' : ''}`} />
+                </button>
+                {profileMenuOpen && (
+                  <div className="absolute right-0 mt-2 w-52 bg-white rounded-lg shadow-lg border border-gray-200 py-1.5 z-50">
+                    <div className="px-4 py-2.5 border-b border-gray-200">
+                      <p className="text-xs font-semibold text-gray-500 uppercase">Admin Panel</p>
+                      <p className="text-sm text-gray-700 mt-1">{adminUser?.name || 'Admin'}</p>
+                    </div>
+                    <Link
+                      href="/admin"
+                      onClick={() => setProfileMenuOpen(false)}
+                      className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors"
+                    >
+                      Admin Dashboard
+                    </Link>
+                    <div className="border-t border-gray-200 my-1.5"></div>
+                    <button
+                      onClick={handleAdminLogout}
+                      className="w-full text-left px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors"
+                    >
+                      Logout Admin
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : isLoggedIn ? (
               <div className="relative" ref={profileMenuRef}>
                 <button
                   onClick={() => setProfileMenuOpen(!profileMenuOpen)}
@@ -227,7 +296,33 @@ export default function Navbar() {
                 </Link>
               )
             })}
-            {isLoggedIn ? (
+            {isAdmin ? (
+              <>
+                <Link
+                  href="/admin"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`block px-4 py-3 rounded-md text-sm font-semibold mt-2 min-h-[44px] flex items-center transition-all duration-200 ${
+                    pathname === '/admin'
+                      ? 'bg-gradient-to-r from-red-600 to-red-700 text-white shadow-sm'
+                      : 'bg-gradient-to-r from-red-600 to-red-700 text-white hover:from-red-700 hover:to-red-600'
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Shield size={16} />
+                    <span>Admin Panel</span>
+                  </span>
+                </Link>
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false)
+                    handleAdminLogout()
+                  }}
+                  className="block w-full text-left px-4 py-3 rounded-md text-sm font-semibold mt-2 text-red-600 hover:bg-red-50 active:bg-red-100 transition-colors duration-200 min-h-[44px] flex items-center"
+                >
+                  Logout Admin
+                </button>
+              </>
+            ) : isLoggedIn ? (
               <>
                 <Link
                   href="/dashboard"

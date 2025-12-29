@@ -8,6 +8,7 @@ import { motion } from 'framer-motion'
 import { format } from 'date-fns'
 import { courses } from '@/data/courses'
 import { programs } from '@/data/programs'
+import { trackDownload } from '@/lib/userActivity'
 
 const resources = [
   {
@@ -41,6 +42,19 @@ const resources = [
 
 export default function Learning() {
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
+
+  const handleDownload = (resource: typeof resources[0]) => {
+    // Track the download activity
+    trackDownload(resource.title, resource.id, resource.type, resource.downloadUrl)
+    
+    // Trigger download
+    const link = document.createElement('a')
+    link.href = resource.downloadUrl
+    link.download = resource.title
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+  }
 
   return (
     <div className="min-h-screen section-padding bg-gradient-to-br from-bg-light via-white to-bg-light">
@@ -215,14 +229,13 @@ export default function Learning() {
                       {resource.title}
                     </h3>
                     <p className="text-xs text-gray-600 mb-3">{resource.category}</p>
-                    <a
-                      href={resource.downloadUrl}
-                      download
+                    <button
+                      onClick={() => handleDownload(resource)}
                       className="text-sm font-semibold text-undp-blue hover:text-undp-dark-blue inline-flex items-center group"
                     >
                       Download
                       <Download className="ml-2 group-hover:animate-bounce" size={14} />
-                    </a>
+                    </button>
                     {resource.size && (
                       <p className="text-xs text-gray-500 mt-1">{resource.size}</p>
                     )}

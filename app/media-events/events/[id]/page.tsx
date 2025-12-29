@@ -7,6 +7,7 @@ import { ArrowLeft, Calendar, MapPin, Clock, Users, ExternalLink, Presentation, 
 import { motion } from 'framer-motion'
 import { format, parseISO, isPast, isToday, isFuture } from 'date-fns'
 import { events, Event } from '@/data/events'
+import { trackRegistration } from '@/lib/userActivity'
 
 const typeIcons: Record<string, any> = {
   Workshop: Presentation,
@@ -261,6 +262,9 @@ export default function EventDetail() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary inline-flex items-center"
+                onClick={() => {
+                  trackRegistration(event.title, event.id)
+                }}
               >
                 Register Now
                 <ExternalLink className="ml-2" size={18} />

@@ -3,6 +3,8 @@
 import { useState } from 'react'
 import { Send, CheckCircle, Upload, FileText, Clock, Users, Target } from 'lucide-react'
 import { motion } from 'framer-motion'
+import { trackSupportRequest } from '@/lib/userActivity'
+import { saveSupportRequest } from '@/lib/adminUtils'
 
 const clientTypes = [
   { value: 'undp-management', label: 'UNDP Management' },
@@ -88,6 +90,27 @@ export default function RequestSupport() {
     // Generate reference number
     const refNum = `DAI-${Date.now().toString().slice(-8)}`
     setReferenceNumber(refNum)
+
+    // Save support request for admin review
+    saveSupportRequest({
+      referenceNumber: refNum,
+      clientType: formData.clientType,
+      name: formData.name,
+      organization: formData.organization,
+      email: formData.email,
+      phone: formData.phone,
+      purpose: formData.purpose,
+      urgency: formData.urgency,
+      scope: formData.scope,
+      expectedOutputs: formData.expectedOutputs,
+      timeline: formData.timeline,
+      description: formData.description,
+      uploadFileName: formData.uploadFile?.name,
+    })
+
+    // Track support request activity
+    const requestTitle = formData.purpose || formData.scope || 'Support Request'
+    trackSupportRequest(requestTitle, refNum)
 
     setIsSubmitting(false)
     setSubmitted(true)
